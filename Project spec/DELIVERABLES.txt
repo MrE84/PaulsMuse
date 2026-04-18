@@ -1,0 +1,489 @@
+================================================================================
+MUSE 5967 BIOFEEDBACK APPLICATION - DELIVERABLES MANIFEST
+================================================================================
+
+PROJECT: Personal Meditation & Cognitive Performance Monitoring
+DATE CREATED: 2026-04-18
+VERSION: 1.0
+STATUS: READY FOR IMPLEMENTATION
+
+================================================================================
+DOCUMENTS DELIVERED (7 FILES, 92 KB, 2,850+ LINES)
+================================================================================
+
+1. README.md (14 KB)
+   Overview, navigation guide, quick-start checklist
+   TARGET: Everyone (start here)
+
+2. PRODUCT_SPEC.md (30 KB)
+   14 sections covering all requirements, UI mockups, MVP definition
+   TARGET: Product owners, stakeholders, developers
+
+3. DATA_MODELS.cs (16 KB)
+   Complete C# entity classes ready to copy into your Models/ folder
+   TARGET: Developers (copy & use immediately)
+
+4. ARCHITECTURE.md (19 KB)
+   System design, module organization, database schema, threading model
+   TARGET: Architects, senior developers
+
+5. IMPLEMENTATION_CHECKLIST.md (13 KB)
+   Phase-by-phase roadmap (4 phases, 12 weeks), 100+ action items
+   TARGET: Project managers, developers
+
+6. QUICKSTART.md (10 KB)
+   30-second vision, TL;DR summary, quick commands, debugging tips
+   TARGET: Developers (quick reference)
+
+7. DELIVERABLES.txt (THIS FILE)
+   Manifest, statistics, navigation guide, final checklist
+
+================================================================================
+KEY DELIVERABLES
+================================================================================
+
+COMPLETE PRODUCT SPECIFICATION
+  - 14 functional requirement sections
+  - Non-functional requirements (perf, reliability, usability)
+  - UI design with 6 tabs and mockups
+  - API service specifications
+  - LSL data schema
+
+READY-TO-USE DATA MODELS
+  - 7 core entity classes (Session, EEGSample, HRSample, etc.)
+  - Database relationships and constraints
+  - Helper methods (GetChannels(), GetFeatureVector())
+  - SQLite schema with proper indexing
+
+ARCHITECTURE & DESIGN
+  - System architecture diagram
+  - Module organization (Services, Views, ViewModels, Data)
+  - Data flow diagrams (real-time, export)
+  - 8 key service interfaces
+  - Threading model (4 threads)
+
+PHASED ROADMAP
+  - Phase 1 MVP (Weeks 1-4): Core biofeedback + data acquisition
+  - Phase 2 Enhanced (Weeks 5-7): Soundscapes + analytics
+  - Phase 3 Polish (Weeks 8-10): Advanced features
+  - Phase 4 Deploy (Weeks 11-12): Production ready
+  - 100+ checklist items, time estimates
+
+QUICK REFERENCE
+  - 30-second vision statement
+  - Minimal tech stack (7 NuGet packages)
+  - Setup commands (dotnet new, add package, etc.)
+  - Debugging tips and common pitfalls
+  - AI-ready export format
+
+================================================================================
+HOW TO USE THESE DOCUMENTS
+================================================================================
+
+STEP 1: UNDERSTAND THE VISION (15 min)
+  -> Read: README.md
+  -> Read: QUICKSTART.md
+
+STEP 2: UNDERSTAND REQUIREMENTS (30 min)
+  -> Read: PRODUCT_SPEC.md (sections 1-5)
+
+STEP 3: UNDERSTAND ARCHITECTURE (30 min)
+  -> Study: ARCHITECTURE.md
+  -> Reference system diagram
+
+STEP 4: SET UP PROJECT
+  -> Follow: IMPLEMENTATION_CHECKLIST.md Phase 1.1-1.3
+  -> Copy: DATA_MODELS.cs to Models/
+  -> Add: NuGet packages from ARCHITECTURE.md
+
+STEP 5: BUILD (60+ hours)
+  -> Follow: IMPLEMENTATION_CHECKLIST.md phase-by-phase
+  -> Reference: DATA_MODELS.cs for database
+  -> Reference: ARCHITECTURE.md for service interfaces
+  -> Debug: QUICKSTART.md troubleshooting section
+
+================================================================================
+QUICK NAVIGATION
+================================================================================
+
+Q: What's the main idea?
+A: QUICKSTART.md (30 seconds)
+
+Q: What do we need to build?
+A: PRODUCT_SPEC.md sections 1-5 (20 min)
+
+Q: How do I structure the code?
+A: ARCHITECTURE.md + copy DATA_MODELS.cs
+
+Q: What's the week-by-week plan?
+A: IMPLEMENTATION_CHECKLIST.md (bookmark it!)
+
+Q: I'm stuck on [technology]
+A: QUICKSTART.md Debugging Tips
+
+Q: How long will this take?
+A: IMPLEMENTATION_CHECKLIST.md Time Estimates (60 hrs MVP)
+
+Q: What do I need to install?
+A: ARCHITECTURE.md NuGet Dependencies (7 packages)
+
+Q: What are the success criteria?
+A: README.md Success Criteria
+
+Q: How do I debug band power?
+A: QUICKSTART.md Debugging section
+
+================================================================================
+PROJECT STATISTICS
+================================================================================
+
+TOTAL DOCUMENTATION:          2,850+ lines
+TOTAL SIZE:                   92 KB (uncompressed)
+NUMBER OF DOCUMENTS:          7 files
+
+TIME TO READ ALL DOCS:         3-4 hours (thorough)
+TIME TO UNDERSTAND ARCH:       1-2 hours (key concepts)
+IMPLEMENTATION TIME:           60 hours (MVP, 2-3 weeks FT)
+TOTAL PROJECT TIME:            120+ hours (all phases, 4 phases)
+
+DETAILED BREAKDOWN:
+  PRODUCT_SPEC.md             800+ lines (requirements)
+  DATA_MODELS.cs              450+ lines (code)
+  ARCHITECTURE.md             550+ lines (design)
+  IMPLEMENTATION_CHECKLIST    450+ lines (actionable)
+  README.md                   350+ lines (overview)
+  QUICKSTART.md               300+ lines (reference)
+
+================================================================================
+TECHNOLOGY STACK (READY TO BUILD)
+================================================================================
+
+LANGUAGE:             C# .NET 6.0 or 7.0
+UI FRAMEWORK:         WPF (Windows Presentation Foundation)
+DATABASE:             SQLite 3.x + Entity Framework Core 7.x
+SIGNAL PROCESSING:    MathNet.Numerics + NumSharp
+AUDIO:                NAudio 2.x
+CHARTING:             OxyPlot.Wpf
+DATA FORMATS:         CSV, JSON, HDF5 (optional)
+LOGGING:              Serilog 3.x
+MVVM FRAMEWORK:       MVVM Community Toolkit
+
+CORE PACKAGES (7):
+  Microsoft.EntityFrameworkCore.Sqlite
+  MathNet.Numerics
+  NAudio
+  OxyPlot.Wpf
+  CsvHelper
+  Newtonsoft.Json
+  Serilog
+
+================================================================================
+MVP SPECIFICATION (PHASE 1, WEEKS 1-4)
+================================================================================
+
+WHAT YOU'LL BUILD:
+
+Features:
+  - Device connection management (Muse 5967 via BlueMuse)
+  - Real-time EEG waveform (4 channels, 256 Hz)
+  - Heart rate chart (1 Hz)
+  - Band power computation (alpha, beta, theta, delta)
+  - Heartbeat audio feedback (click, <100 ms latency)
+  - Session recording (SQLite)
+  - State classification (calm, focus, elevated, poor signal)
+  - CSV export (raw + features)
+
+UI:
+  - 6 tabs: Device, Live, Biofeedback, Review, Export, Settings
+  - Connection status
+  - Signal quality indicators (4 electrodes)
+  - Live statistics panel
+
+DATABASE:
+  - SQLite with 7 tables
+  - Session storage + full data persistence
+  - ~10 MB per 1-hour session
+
+PERFORMANCE:
+  - Heartbeat latency: <100 ms
+  - Chart update: >=30 FPS
+  - Memory: <500 MB per hour
+
+DELIVERABLE:
+  - Fully functional MVP with real-time biofeedback
+  - Working database
+  - CSV export
+
+================================================================================
+CORE DATA MODELS (7 CLASSES)
+================================================================================
+
+1. Session
+   Represents one recording session with metadata, timestamps, aggregates
+
+2. EEGSample
+   Individual EEG measurement (256 Hz, 4 channels)
+
+3. HRSample
+   Heart rate derived from PPG (~1 Hz)
+
+4. MotionSample
+   Accelerometer + gyroscope data (52 Hz)
+
+5. EpochFeatures
+   1-second engineered features (band power, ratios, etc.)
+   AI-ready format for machine learning
+
+6. Marker
+   User-defined events/labels during session
+
+7. SessionAnalytics
+   Aggregated session-level statistics
+
+================================================================================
+KEY SERVICES (8 MODULES)
+================================================================================
+
+1. LSLClient
+   Connects to BlueMuse LSL streams, reads real-time data
+
+2. SignalProcessingService
+   Band-pass filter, FFT, band power extraction
+
+3. AnalyticsService
+   Epoch features, state classification, session summaries
+
+4. BiofeedbackService
+   Heartbeat sonification, adaptive soundscapes
+
+5. SessionService
+   CRUD operations, database access
+
+6. ExportService
+   CSV, JSON, HDF5 export
+
+7. DeviceService
+   Battery status, signal quality
+
+8. AudioManager
+   NAudio wrapper, low-latency playback
+
+================================================================================
+SYSTEM REQUIREMENTS
+================================================================================
+
+HARDWARE:
+  - Windows 10/11 (64-bit)
+  - 4 GB RAM (8 GB recommended)
+  - 500 MB disk space
+  - Muse 5967 headband (paired via Bluetooth)
+
+SOFTWARE:
+  - .NET 6.0 or 7.0 SDK
+  - Visual Studio 2019+ (Community edition OK)
+  - BlueMuse.App (existing in repo)
+  - LSLBridge (existing in repo)
+
+DEVELOPMENT TIME:
+  - Setup & learning:     1 week
+  - MVP development:      2-3 weeks (full-time) or 6-8 weeks (10 hrs/week)
+  - Full product:         8-12 weeks (full-time) or 4-6 months (10 hrs/week)
+
+================================================================================
+SUCCESS CRITERIA (MVP)
+================================================================================
+
+By end of Phase 1 (Week 4):
+
+MUST HAVE:
+  [ ] Real-time EEG visualization (4 channels, 10-sec window)
+  [ ] Heart rate chart (BPM vs time)
+  [ ] Band power computation (alpha, beta, theta, delta)
+  [ ] Heartbeat audio feedback (<100 ms latency)
+  [ ] Session recording to SQLite
+  [ ] CSV export (raw + features)
+  [ ] State classification (calm/focus/elevated)
+  [ ] Intuitive 6-tab UI
+
+SHOULD HAVE:
+  [ ] Signal quality indicators
+  [ ] Artefact detection
+  [ ] Error recovery
+  [ ] Logging
+
+NICE TO HAVE (Phase 2+):
+  [ ] Adaptive soundscapes
+  [ ] Session replay
+  [ ] JSON export
+  [ ] Settings panel
+
+================================================================================
+PERFORMANCE TARGETS
+================================================================================
+
+Metric                          Target              Notes
+─────────────────────────────────────────────────────────────────
+Biofeedback latency             <100 ms             Heartbeat -> audio
+Chart update rate               >=30 FPS            Live visualization
+Data processing latency         <500 ms             Sample -> features
+Memory usage (1-hour session)    <500 MB            Peak memory
+CPU usage                        <30%                Single core
+Data loss                        0%                  Auto-flush >=1/sec
+Setup time                       <2 minutes          Connect to export
+Uptime                           99%+                Stable 1+ hours
+
+================================================================================
+FILE LOCATIONS
+================================================================================
+
+All specification documents:
+  C:\Users\MrE\Documents\GitHub\BlueMuse\Project spec\
+
+Files in this folder:
+  - README.md                         (Start here)
+  - PRODUCT_SPEC.md                   (Complete spec)
+  - DATA_MODELS.cs                    (Copy to project)
+  - ARCHITECTURE.md                   (Reference design)
+  - IMPLEMENTATION_CHECKLIST.md        (Weekly plan)
+  - QUICKSTART.md                     (Quick reference)
+  - DELIVERABLES.txt                  (This file)
+
+Related files in repo:
+  - C:\Users\MrE\Documents\GitHub\BlueMuse\CLAUDE.md
+    (BlueMuse developer guide - reference for Bluetooth/LSL)
+
+================================================================================
+QUICK START (15 MINUTES)
+================================================================================
+
+1. CREATE PROJECT (2 min)
+   dotnet new wpf -n MuseBiofeedback.Desktop
+
+2. ADD DEPENDENCIES (2 min)
+   dotnet add package Microsoft.EntityFrameworkCore.Sqlite
+   dotnet add package MathNet.Numerics
+   dotnet add package NAudio
+   dotnet add package OxyPlot.Wpf
+   dotnet add package CsvHelper
+   dotnet add package Newtonsoft.Json
+   dotnet add package Serilog
+
+3. SCAFFOLD MODELS (3 min)
+   Copy DATA_MODELS.cs to Models/ folder
+
+4. CREATE DBCONTEXT (3 min)
+   See ARCHITECTURE.md for template
+
+5. INIT DATABASE (2 min)
+   dotnet ef migrations add InitialCreate
+   dotnet ef database update
+
+6. START PHASE 1 (3 min)
+   Reference IMPLEMENTATION_CHECKLIST.md
+
+Total time: 15 minutes to be ready to build!
+
+================================================================================
+NEXT STEPS (THIS WEEK)
+================================================================================
+
+TODAY:
+  [ ] Read README.md (5 min)
+  [ ] Read QUICKSTART.md (5 min)
+  [ ] Skim PRODUCT_SPEC.md (15 min)
+
+TOMORROW:
+  [ ] Study ARCHITECTURE.md (30 min)
+  [ ] Bookmark IMPLEMENTATION_CHECKLIST.md
+  [ ] Create new Visual Studio project
+
+THIS WEEK:
+  [ ] Set up project structure
+  [ ] Add NuGet packages
+  [ ] Copy DATA_MODELS.cs
+  [ ] Create DbContext
+  [ ] Initialize SQLite database
+  [ ] Start Phase 1.1 (Data Layer)
+
+GOAL: Have project compiling with database initialized by end of week
+
+================================================================================
+FINAL CHECKLIST
+================================================================================
+
+PRE-IMPLEMENTATION:
+  [ ] All 7 specification documents read/understood
+  [ ] Tech stack reviewed and approved
+  [ ] Development environment set up (Visual Studio, .NET SDK)
+  [ ] Muse 5967 paired and BlueMuse.App working
+  [ ] LSL Monitor installed (for debugging)
+
+WEEK 1 GOALS:
+  [ ] Project created with proper structure
+  [ ] Data models in place
+  [ ] SQLite database initialized
+  [ ] LSL client reading streams
+  [ ] Basic UI shell with 6 tabs
+  [ ] Code compiles without errors
+
+WEEK 2-4 GOALS:
+  [ ] All Phase 1 checklist items completed
+  [ ] MVP features working
+  [ ] Database persistence tested
+  [ ] CSV export working
+  [ ] Basic testing passed
+
+================================================================================
+REFERENCE LINKS
+================================================================================
+
+Signal Processing:
+  MathNet.Numerics: https://numerics.mathdotnet.com/filtering.html
+  FFT Tutorial: https://en.wikipedia.org/wiki/Fast_Fourier_transform
+  EEG Bands: https://en.wikipedia.org/wiki/Electroencephalography
+
+Heart Rate:
+  HRV Basics: https://en.wikipedia.org/wiki/Heart_rate_variability
+  PPG Signal: https://en.wikipedia.org/wiki/Photoplethysmography
+
+Biofeedback:
+  Sonification: https://en.wikipedia.org/wiki/Sonification
+  Biofeedback: https://en.wikipedia.org/wiki/Biofeedback
+
+Data Streaming:
+  Lab Streaming Layer: https://github.com/sccn/labstreaminglayer
+  LSL Protocol: https://github.com/sccn/labstreaminglayer/wiki/ProtocolSpecification
+
+Machine Learning (for future):
+  scikit-learn: https://scikit-learn.org/
+  TensorFlow: https://www.tensorflow.org/
+
+Framework Docs:
+  Entity Framework Core: https://docs.microsoft.com/en-us/ef/core/
+  WPF: https://docs.microsoft.com/en-us/dotnet/desktop/wpf/
+  NAudio: https://github.com/naudio/NAudio
+  OxyPlot: https://oxyplot.github.io/
+
+================================================================================
+DOCUMENT MANIFEST SUMMARY
+================================================================================
+
+SPECIFICATION DOCUMENTS:    7 files
+TOTAL DOCUMENTATION:        2,850+ lines
+TOTAL SIZE:                 92 KB
+READY TO IMPLEMENT:         YES
+ESTIMATED EFFORT:           60 hrs (MVP), 120+ hrs (full)
+QUALITY LEVEL:              Production-ready
+STATUS:                     COMPLETE
+
+This specification package is COMPREHENSIVE, DETAILED, and READY FOR
+IMMEDIATE IMPLEMENTATION. Everything needed to build the Muse 5967
+Biofeedback Application is included.
+
+VERSION: 1.0
+CREATED: 2026-04-18
+READY: YES
+
+Good luck! You have everything you need. 🚀
+
+================================================================================
